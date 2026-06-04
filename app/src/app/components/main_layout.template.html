@@ -1,0 +1,11 @@
+<div fxLayout="column wrap" class="main-layout" fxLayoutAlign="start stretch" [fxShow]="true">
+  <div fxLayout="row wrap" class="header-row" fxLayoutAlign="start stretch" [fxShow]="true">
+    <h2 class="header-left">
+      Health Insurance App</h2>
+    <div fxLayout="column wrap" style="width:70%" fxLayoutAlign="start stretch" [fxShow]="true"></div><button mat-button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+  <div fxLayout="row wrap" class="content-row" fxLayoutAlign="start stretch" [fxShow]="true">
+    <div fxLayout="column wrap" class="sidebar" fxLayoutAlign="start stretch" [fxShow]="true"><mat-sidenav #sidenav [mode] [position] [opened]="true"><button mat-button class="sidebar-btn" color="primary" routerLink="/app/dashboard">Dashboard</button><button mat-button class="sidebar-btn" color="primary" routerLink="/app/policy-form">Policy Form</button><button mat-button class="sidebar-btn" color="primary" routerLink="/app/track-form">Track Application</button></mat-sidenav></div>
+    <div fxLayout="column wrap" class="router-container" fxLayoutAlign="start stretch" [fxShow]="true"><router-outlet></router-outlet></div>
+  </div>
+</div>

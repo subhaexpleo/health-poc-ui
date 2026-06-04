@@ -1,0 +1,344 @@
+[
+    {
+        "id": "sd_ashCvPf1vYaEQj6A",
+        "type": "tab",
+        "createdDate": "2026-05-25T10:02:33.351Z",
+        "label": "dashboardResolver",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "tabType": "resolver",
+        "generateNext": true,
+        "serviceName": "dashboardResolver",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_lspoevOHT5UFUlHj",
+        "type": "Resolve",
+        "z": "sd_ashCvPf1vYaEQj6A",
+        "viewType": "client",
+        "nodeType": "start",
+        "name": "resolve",
+        "outputs": 1,
+        "localVariables": [],
+        "functionName": "resolve",
+        "category": "Navigation",
+        "x": 45,
+        "y": 60,
+        "wires": [
+            [
+                "sd_emaKwWgX9KjnfFk9"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "dashboardResolver"
+    },
+    {
+        "id": "sd_jGCj1rWjkOoisO3y",
+        "type": "Async",
+        "z": "sd_ashCvPf1vYaEQj6A",
+        "viewType": "client-server",
+        "nodeType": "flow",
+        "name": "",
+        "flowNodes": [
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_kqsTEFMjh7QNLjIx",
+                "functionName": "fetchMedicalData",
+                "inputParams": [],
+                "inputVariables": [],
+                "accept_bh": false,
+                "randomVal": 294136,
+                "relativePath": "../sd-services/dashboardServices"
+            },
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_L2fjj0Mgp4oCfaaK",
+                "flowName": "getPolicyByApplicationId",
+                "functionName": "getPolicyByApplicationId",
+                "inputParams": [
+                    "bh.local.policyid"
+                ],
+                "inputVariables": [
+                    {
+                        "key": "policyid",
+                        "map": true,
+                        "valueType": "bh.local",
+                        "value": "policyid"
+                    }
+                ],
+                "accept_bh": false,
+                "randomVal": 437108,
+                "relativePath": "../sd-services/dashboardServices"
+            },
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_F87gDHxEWlNY2aoq",
+                "functionName": "getPolicy",
+                "inputParams": [],
+                "inputVariables": [],
+                "accept_bh": false,
+                "randomVal": 518093,
+                "relativePath": "../sd-services/dashboardServices"
+            }
+        ],
+        "_flowNodes": [
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_kqsTEFMjh7QNLjIx",
+                "functionName": "fetchMedicalData",
+                "inputParams": [],
+                "inputVariables": [],
+                "accept_bh": false,
+                "randomVal": 294136,
+                "relativePath": "../sd-services/dashboardServices"
+            },
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_L2fjj0Mgp4oCfaaK",
+                "flowName": "getPolicyByApplicationId",
+                "functionName": "getPolicyByApplicationId",
+                "inputParams": [
+                    "bh.local.policyid"
+                ],
+                "inputVariables": [
+                    {
+                        "key": "policyid",
+                        "map": true,
+                        "valueType": "bh.local",
+                        "value": "policyid"
+                    }
+                ],
+                "accept_bh": false,
+                "randomVal": 437108,
+                "relativePath": "../sd-services/dashboardServices"
+            },
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_F87gDHxEWlNY2aoq",
+                "functionName": "getPolicy",
+                "inputParams": [],
+                "inputVariables": [],
+                "accept_bh": false,
+                "randomVal": 518093,
+                "relativePath": "../sd-services/dashboardServices"
+            }
+        ],
+        "resultMapping": "bh.local.results",
+        "isValidNode": true,
+        "functionName": "sd_jGCj1rWjkOoisO3y",
+        "category": "Function",
+        "x": 345,
+        "y": 60,
+        "wires": [
+            [
+                "sd_kqCT4EaN66DKUJOr"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "resultMapping": {
+                "type": "bh.local",
+                "value": "results",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardResolver",
+        "generated": true
+    },
+    {
+        "id": "sd_kqCT4EaN66DKUJOr",
+        "type": "Script",
+        "z": "sd_ashCvPf1vYaEQj6A",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(' :::::::::: Result :::::::::: ', bh)\n\ntry {\n  // console.log(' :::::::::: Result :::::::::: ', bh.local.results);\n\n  //  bh.dropdownData\n  try {\n    if (bh.local.results[0] && bh.local.results[0].local && bh.local.results[0].local.dropDownMedicalResult) {\n      bh.dropdownMedicalData = bh.local.results[0].local.dropDownMedicalResult.payload.records.map(item => {\n\n    return {\n      ...item,\n      medical_status: false\n\n    };\n\n  });\n    } else {\n      throw new Error('Data for dropdownData is missing or invalid');\n    }\n  } catch (error) {\n    console.error('Error processing bh.dropdownData:', error);\n  }\n\n  if (\n  bh.local.results[2] &&\n  bh.local.results[2].local &&\n  bh.local.results[2].local.premiumDataResult\n) {\n\n  const premiumRecords =\n    bh.local.results[2].local.premiumDataResult.payload.records;\n\n  bh.premiumRecords = premiumRecords;\n\n  // Unique Policy Terms\n  bh.policyTermData = [\n    ...new Set(\n      premiumRecords.map(item => item.policy_term)\n    )\n  ];\n\n  // Unique Plan Types\n  bh.planTypeData = [\n    ...new Set(\n      premiumRecords.map(item => item.plan_type)\n    )\n  ];\n\n  // console.log('Policy Terms =>', bh.policyTermData);\n\n  // console.log('Plan Types =>', bh.planTypeData);\n  // console.log('All Data =>',bh.premiumRecords);\n \n\n}\n// policyDataById\ntry {\n\n  if (\n    bh.local.results[1] &&\n    bh.local.results[1].local &&\n    bh.local.results[1].local.policyDataById\n  ) {\n\n    bh.policyDataById =\n      bh.local.results[1].local.policyDataById[0] || {};\n\n    console.log(\n      'Policy Data By Id =>',\n      bh.policyDataById\n    );\n\n  } else {\n    // throw new Error(\n    //   'Data for policyDataById is missing or invalid'\n    // );\n\n    \n  }\n\n} catch (error) {\n\n  console.error(\n    'Error processing bh.policyDataById:',\n    error\n  );\n\n  bh.policyDataById = {};\n\n}\n\n\n\n} catch (error) {\n  console.error('Error processing result data:', error);\n}\n\n\nconsole.log(\"bh from dashboard\",\n  bh\n);\n\n\n",
+        "functionName": "sd_kqCT4EaN66DKUJOr",
+        "category": "Function",
+        "x": 465,
+        "y": 60,
+        "wires": [
+            [
+                "sd_ZAPQiU8DZIUG0xkH"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardResolver",
+        "generated": true
+    },
+    {
+        "id": "sd_wK0UeAL4RQQdQlg6",
+        "type": "ServiceVariables",
+        "z": "sd_ashCvPf1vYaEQj6A",
+        "viewType": "client-server",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "set",
+        "globalVariables": [
+            {
+                "textIp": "serviceVar_dropdownMedicalData",
+                "typedIpValue": {
+                    "type": "bh",
+                    "value": "dropdownMedicalData"
+                }
+            },
+            {
+                "textIp": "serviceVar_planTypeData",
+                "typedIpValue": {
+                    "type": "bh",
+                    "value": "planTypeData"
+                }
+            },
+            {
+                "textIp": "serviceVar_policyTermData",
+                "typedIpValue": {
+                    "type": "bh",
+                    "value": "policyTermData"
+                }
+            },
+            {
+                "textIp": "serviceVar_premiumRecords",
+                "typedIpValue": {
+                    "type": "bh",
+                    "value": "premiumRecords"
+                }
+            },
+            {
+                "textIp": "serviceVar_policyDataById",
+                "typedIpValue": {
+                    "type": "bh",
+                    "value": "policyDataById"
+                }
+            }
+        ],
+        "functionName": "sd_wK0UeAL4RQQdQlg6",
+        "category": "Function",
+        "x": 685,
+        "y": 60,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardResolver",
+        "generated": true
+    },
+    {
+        "id": "sd_ZAPQiU8DZIUG0xkH",
+        "type": "Script",
+        "z": "sd_ashCvPf1vYaEQj6A",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\"jsdfjsdkf bh in data  flow \",bh)",
+        "functionName": "sd_ZAPQiU8DZIUG0xkH",
+        "category": "Function",
+        "x": 560,
+        "y": 60,
+        "wires": [
+            [
+                "sd_wK0UeAL4RQQdQlg6"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardResolver",
+        "generated": true
+    },
+    {
+        "id": "sd_emaKwWgX9KjnfFk9",
+        "type": "Script",
+        "z": "sd_ashCvPf1vYaEQj6A",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.local.policyid =\n  bh.navigationRoute.params.policyid;\n\nconsole.log(\n  \"ID resolve =>\",\n  bh.local.policyid\n);\n\n\n\nconsole.log(\"Resolve Output  dhds => \", bh);\n",
+        "functionName": "sd_emaKwWgX9KjnfFk9",
+        "category": "Function",
+        "x": 125,
+        "y": 60,
+        "wires": [
+            [
+                "sd_qprHIn9eqQdf7KFQ"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardResolver",
+        "generated": true
+    },
+    {
+        "id": "sd_qprHIn9eqQdf7KFQ",
+        "type": "CallService",
+        "z": "sd_ashCvPf1vYaEQj6A",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "outputs": 1,
+        "isValidNode": true,
+        "noerr": 0,
+        "service": {
+            "id": "sd_5MBeJPmt8Tr6AYn0",
+            "type": "tab",
+            "createdDate": "2026-05-25T09:47:40.166Z",
+            "label": "dashboardServices",
+            "disabled": false,
+            "info": "",
+            "functionSeq": 0,
+            "tabType": "client"
+        },
+        "flow": {
+            "flowId": "sd_L2fjj0Mgp4oCfaaK",
+            "flowName": "getPolicyByApplicationId"
+        },
+        "inputVariables": [
+            {
+                "key": "id",
+                "map": true,
+                "valueType": "bh.local",
+                "value": "policyid"
+            }
+        ],
+        "bhVariables": [],
+        "outputMapping": [
+            {
+                "mapVarType": "local",
+                "key": "policyDataById",
+                "valueType": "bh",
+                "value": "",
+                "mapVarName": "policyDataById"
+            }
+        ],
+        "callService": "../sd-services/dashboardServices",
+        "startName": "getPolicyByApplicationId",
+        "inputParams": [
+            "bh.local.policyid"
+        ],
+        "accept_bh": false,
+        "functionName": "sd_qprHIn9eqQdf7KFQ",
+        "category": "General",
+        "x": 220,
+        "y": 60,
+        "wires": [
+            [
+                "sd_jGCj1rWjkOoisO3y"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardResolver",
+        "generated": true
+    }
+]

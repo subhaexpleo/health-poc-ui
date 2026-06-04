@@ -1,0 +1,238 @@
+[
+    {
+        "id": "sd_0IJFmq8UtW9kLBvT",
+        "type": "tab",
+        "createdDate": "2026-05-21T07:11:50.971Z",
+        "label": "login",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "loginComponent"
+    },
+    {
+        "id": "sd_KLFCm13Rs5jveM9C",
+        "type": "OnInit",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "inputVariables": [],
+        "localVariables": [],
+        "outputVariables": [],
+        "pageVariables": [],
+        "functionName": "sd_KLFCm13Rs5jveM9C",
+        "category": "Lifecycle Events",
+        "x": 65,
+        "y": 60,
+        "wires": [
+            [
+                "sd_vzdOu3uosoaXU1Ky"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "loginComponent"
+    },
+    {
+        "id": "sd_FJ9VBfvL4ZKW3TNz",
+        "type": "PageVariables",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "pages",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "set",
+        "globalVariables": [
+            {
+                "textIp": "Loading",
+                "typedIpValue": {
+                    "type": "this.page",
+                    "value": "isLoading"
+                }
+            },
+            {
+                "textIp": "Error",
+                "typedIpValue": {
+                    "type": "this.page",
+                    "value": "errorMessage"
+                }
+            }
+        ],
+        "functionName": "sd_FJ9VBfvL4ZKW3TNz",
+        "category": "Function",
+        "x": 565,
+        "y": 80,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "loginComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_I88TQCes8Df2qeFS",
+        "type": "PageStart",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "login",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "login",
+        "category": "General",
+        "x": 60,
+        "y": 180,
+        "wires": [
+            [
+                "sd_2se4JKwhEOVzQzxH"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "loginComponent"
+    },
+    {
+        "id": "sd_2se4JKwhEOVzQzxH",
+        "type": "Script",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.system.oauthService.login('app/dashboard');\nconsole.log(bh.system);",
+        "functionName": "sd_2se4JKwhEOVzQzxH",
+        "category": "Function",
+        "x": 225,
+        "y": 180,
+        "wires": [
+            [
+                "sd_0Fw1BXYVeL88RU3n"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "loginComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_0Fw1BXYVeL88RU3n",
+        "type": "Script",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.system.oauthService.authState().subscribe(state => \n{\n\n    console.log(\"kk\", bh.page.authState );\n\n    bh.page.authState = state ;\n    console.log(this.page.authState);\n}\n)",
+        "functionName": "sd_0Fw1BXYVeL88RU3n",
+        "category": "Function",
+        "x": 385,
+        "y": 180,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "loginComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_vzdOu3uosoaXU1Ky",
+        "type": "UseDependency",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "property": "",
+        "propertyType": "bh",
+        "propertyGv": "bh.",
+        "alias": "",
+        "modules": [],
+        "import_all": false,
+        "library": "neutrinos-oauth-client",
+        "serviceDesignerType": "pages",
+        "functionName": "sd_vzdOu3uosoaXU1Ky",
+        "category": "Function",
+        "x": 225,
+        "y": 60,
+        "wires": [
+            [
+                "sd_S4IQ5VHMjPXwGsHC"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "loginComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_igiAiEXu9deDNU2W",
+        "type": "PageStart",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "logout",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "logout",
+        "category": "General",
+        "x": 65,
+        "y": 300,
+        "wires": [
+            [
+                "sd_C36wR5knFLQVbNxe"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "loginComponent"
+    },
+    {
+        "id": "sd_C36wR5knFLQVbNxe",
+        "type": "Script",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.system.oauthService.logout(\"login\");\nconsole.log(\"logout flow:\", bh.system.oauthService.isLoggedIn);\n",
+        "functionName": "sd_C36wR5knFLQVbNxe",
+        "category": "Function",
+        "x": 185,
+        "y": 300,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "loginComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_S4IQ5VHMjPXwGsHC",
+        "type": "Script",
+        "z": "sd_0IJFmq8UtW9kLBvT",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\"Is Logged In:\", bh.system.oauthService.isLoggedIn);\n\nif (bh.system.oauthService.isLoggedIn) {\n\n    bh.system.router.navigate(['/policy-form']);\n\n}",
+        "functionName": "sd_S4IQ5VHMjPXwGsHC",
+        "category": "Function",
+        "x": 365,
+        "y": 80,
+        "wires": [
+            [
+                "sd_FJ9VBfvL4ZKW3TNz"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "loginComponent",
+        "generated": true
+    }
+]

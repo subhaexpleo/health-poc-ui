@@ -1,0 +1,148 @@
+[
+    {
+        "id": "sd_5PKN3BQxyQbHWGgy",
+        "type": "tab",
+        "createdDate": "2026-05-27T16:50:05.351Z",
+        "label": "getDraftApplications",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "tabType": "resolver",
+        "generateNext": true,
+        "serviceName": "getDraftApplications",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_PyJVlRpjBzev5oGR",
+        "type": "Resolve",
+        "z": "sd_5PKN3BQxyQbHWGgy",
+        "viewType": "client",
+        "nodeType": "start",
+        "name": "getDraftApplications",
+        "outputs": 1,
+        "localVariables": [],
+        "functionName": "resolve",
+        "category": "Navigation",
+        "x": 145,
+        "y": 80,
+        "wires": [
+            [
+                "sd_6sWvDvessNAA5Igc"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "getDraftApplications"
+    },
+    {
+        "id": "sd_6sWvDvessNAA5Igc",
+        "type": "Async",
+        "z": "sd_5PKN3BQxyQbHWGgy",
+        "viewType": "client-server",
+        "nodeType": "flow",
+        "name": "",
+        "flowNodes": [
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_RBUIk3ja6u16IqvM",
+                "flowName": "getdraftPolicy",
+                "functionName": "getdraftPolicy",
+                "inputParams": [],
+                "inputVariables": [],
+                "accept_bh": false,
+                "randomVal": 720074,
+                "relativePath": "../sd-services/dashboardServices"
+            }
+        ],
+        "_flowNodes": [
+            {
+                "serviceId": "sd_5MBeJPmt8Tr6AYn0",
+                "serviceName": "dashboardServices",
+                "flowId": "sd_RBUIk3ja6u16IqvM",
+                "flowName": "getdraftPolicy",
+                "functionName": "getdraftPolicy",
+                "inputParams": [],
+                "inputVariables": [],
+                "accept_bh": false,
+                "randomVal": 720074,
+                "relativePath": "../sd-services/dashboardServices"
+            }
+        ],
+        "resultMapping": "bh.local.results",
+        "isValidNode": true,
+        "functionName": "sd_6sWvDvessNAA5Igc",
+        "category": "Function",
+        "x": 265,
+        "y": 80,
+        "wires": [
+            [
+                "sd_Onasmq6PTRv8bLcE"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "resultMapping": {
+                "type": "bh.local",
+                "value": "results",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "getDraftApplications",
+        "generated": true
+    },
+    {
+        "id": "sd_Onasmq6PTRv8bLcE",
+        "type": "Script",
+        "z": "sd_5PKN3BQxyQbHWGgy",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "try {\n    bh.getDraftApplications = bh.local.results?.[0]?.local?.getDraftApplications || [];\n\n    console.log(\n        'Draft Applications Count:',\n        bh.getDraftApplications\n    );\n} catch (error) {\n    console.error('Error while mapping draft applications:', error);\n\n    bh.local.getDraftApplications = [];\n}",
+        "functionName": "sd_Onasmq6PTRv8bLcE",
+        "category": "Function",
+        "x": 385,
+        "y": 80,
+        "wires": [
+            [
+                "sd_0r6cGDbymDu9T08c"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "getDraftApplications",
+        "generated": true
+    },
+    {
+        "id": "sd_0r6cGDbymDu9T08c",
+        "type": "ServiceVariables",
+        "z": "sd_5PKN3BQxyQbHWGgy",
+        "viewType": "client-server",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "set",
+        "globalVariables": [
+            {
+                "textIp": "serviceVar_getDraftApplications",
+                "typedIpValue": {
+                    "type": "bh",
+                    "value": "getDraftApplications"
+                }
+            }
+        ],
+        "functionName": "sd_0r6cGDbymDu9T08c",
+        "category": "Function",
+        "x": 525,
+        "y": 80,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "getDraftApplications",
+        "generated": true
+    }
+]

@@ -1,0 +1,570 @@
+[
+    {
+        "id": "sd_3VkhjciZURW43s2Q",
+        "type": "tab",
+        "createdDate": "2026-05-27T08:59:45.672Z",
+        "label": "application_dashboard",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 7,
+        "generateNext": true,
+        "serviceName": "application_dashboardComponent"
+    },
+    {
+        "id": "sd_1RqEHf5zt9Xv9BkV",
+        "type": "OnInit",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "inputVariables": [],
+        "localVariables": [],
+        "outputVariables": [],
+        "pageVariables": [],
+        "functionName": "sd_1RqEHf5zt9Xv9BkV",
+        "category": "Lifecycle Events",
+        "x": 205,
+        "y": 60,
+        "wires": [
+            [
+                "sd_4yPbIkdeiNWnjM3J"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "application_dashboardComponent"
+    },
+    {
+        "id": "sd_mPLxUR78cXvwxKKU",
+        "type": "PageVariables",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "pages",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "set",
+        "globalVariables": [],
+        "functionName": "sd_mPLxUR78cXvwxKKU",
+        "category": "Function",
+        "x": 785,
+        "y": 60,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_ctLgCXCwoIwWmmtO",
+        "type": "PageStart",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "searchApplicationDetails",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "searchApplicationDetails",
+        "category": "General",
+        "x": 205,
+        "y": 200,
+        "wires": [
+            [
+                "sd_T8QQXoCaS0MCNKGX"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "application_dashboardComponent"
+    },
+    {
+        "id": "sd_T8QQXoCaS0MCNKGX",
+        "type": "Script",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\n  \"Application ID =>\",\n  page.applicationId\n);\n\nbh.local.searchPayload = {\n\n  application_id:\n    page.applicationId || \"\"\n\n};\n\nconsole.log(\n  \"Search Payload =>\",\n  bh.local.searchPayload\n);\n\n",
+        "functionName": "sd_T8QQXoCaS0MCNKGX",
+        "category": "Function",
+        "x": 385,
+        "y": 200,
+        "wires": [
+            [
+                "sd_lIsn2qndyFaKm6zH"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_lIsn2qndyFaKm6zH",
+        "type": "HttpRequest",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "post",
+        "methodMapping": "",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/policy/search\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/policy/search"
+        },
+        "ret": "json",
+        "retMapping": "",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMapping": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBody": "bh.local.searchPayload",
+        "reqBodyObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "searchPayload"
+        },
+        "resultMapping": "bh.local.searchResult",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "searchResult"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMapping": "",
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMapping": "",
+        "paramMappingObj": {},
+        "functionName": "sd_lIsn2qndyFaKm6zH",
+        "category": "HTTP",
+        "x": 545,
+        "y": 200,
+        "wires": [
+            [
+                "sd_85QGDntbPCBogUQr"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_85QGDntbPCBogUQr",
+        "type": "Script",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\"search api  Completed\");",
+        "functionName": "sd_85QGDntbPCBogUQr",
+        "category": "Function",
+        "x": 785,
+        "y": 200,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_ngA6SQxiOsZ1o7dH",
+        "type": "PageStart",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "getdraftPolicy",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "getdraftPolicy",
+        "category": "General",
+        "x": 205,
+        "y": 320,
+        "wires": [
+            [
+                "sd_TfRBscQ8zhQrIA4T"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "application_dashboardComponent"
+    },
+    {
+        "id": "sd_TfRBscQ8zhQrIA4T",
+        "type": "HttpRequest",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "get",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/policy/getDrafts\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/policy/getDrafts"
+        },
+        "ret": "json",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBodyObj": {
+            "mapVarType": "this.page",
+            "mapVarValue": ""
+        },
+        "resultMapping": "bh.local.draftApplications",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "draftApplications"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMappingObj": {},
+        "functionName": "sd_TfRBscQ8zhQrIA4T",
+        "category": "HTTP",
+        "x": 545,
+        "y": 320,
+        "wires": [
+            [
+                "sd_hMzPDW6iaPMpZd4s"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_hMzPDW6iaPMpZd4s",
+        "type": "Script",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\n  \"Draft Applications =>\",\n  bh.local.draftApplications\n);\npage.draftApplications =\n  bh.local.result;\n\nconsole.log(\n  \"Draft bh =>\",\n  bh\n);\n\n\nreturn bh;",
+        "functionName": "sd_hMzPDW6iaPMpZd4s",
+        "category": "Function",
+        "x": 785,
+        "y": 320,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_4yPbIkdeiNWnjM3J",
+        "type": "PageServiceVariables",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "pages",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "get",
+        "globalVariables": [
+            {
+                "textIp": "serviceVar_getDraftApplications",
+                "typedIpValue": {
+                    "type": "bh",
+                    "value": "getDraftApplications"
+                }
+            }
+        ],
+        "functionName": "sd_4yPbIkdeiNWnjM3J",
+        "service": {
+            "id": "sd_5PKN3BQxyQbHWGgy",
+            "type": "tab",
+            "createdDate": "2026-05-27T16:50:05.351Z",
+            "label": "getDraftApplications",
+            "disabled": false,
+            "info": "",
+            "functionSeq": 0,
+            "tabType": "resolver",
+            "generateNext": true,
+            "serviceName": "getDraftApplications",
+            "relativeParentPath": "",
+            "_def": {
+                "defaults": {
+                    "label": {
+                        "value": ""
+                    },
+                    "disabled": {
+                        "value": false
+                    },
+                    "info": {
+                        "value": ""
+                    }
+                }
+            }
+        },
+        "serviceImportPath": "app/resolver/getDraftApplications.resolver",
+        "category": "Function",
+        "x": 385,
+        "y": 60,
+        "wires": [
+            [
+                "sd_NgLW3b9uv33KsRd7"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_NgLW3b9uv33KsRd7",
+        "type": "Script",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\"getDraftApplications: \", bh.getDraftApplications);\npage.getDraftApplications = bh.getDraftApplications\npage.tabledata=page.getDraftApplications\n\nconsole.log(\"page  darft: \", page.getDraftApplications);\n\n\n",
+        "functionName": "sd_NgLW3b9uv33KsRd7",
+        "category": "Function",
+        "x": 545,
+        "y": 60,
+        "wires": [
+            [
+                "sd_mPLxUR78cXvwxKKU"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_YgobdN5eBpVhM2y8",
+        "type": "PageStart",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "tableRowClick",
+        "outputs": 1,
+        "inputVariables": [
+            {
+                "key": "id",
+                "defaultValue": {
+                    "type": "any",
+                    "value": ""
+                },
+                "output": true
+            }
+        ],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "tableRowClick",
+        "category": "General",
+        "x": 205,
+        "y": 440,
+        "wires": [
+            [
+                "sd_A9R5rccCztYyJRWv"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "application_dashboardComponent"
+    },
+    {
+        "id": "sd_A9R5rccCztYyJRWv",
+        "type": "Script",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "// bh.local.selectedRow = page.getDraftApplications;\n\n\n// console.log(\"bhfrom table\",bh.input.id);\nbh.local.policyid=bh.input.id\n// page.selectedApplicationId = bh.input.id;\n\nconsole.log(\"slectct id\",bh.local.policyid);\n\n\n\n",
+        "functionName": "sd_A9R5rccCztYyJRWv",
+        "category": "Function",
+        "x": 385,
+        "y": 440,
+        "wires": [
+            [
+                "sd_UCMADM6T9Tr7xsCw"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_UCMADM6T9Tr7xsCw",
+        "type": "Navigation",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "path": "/app/policy-form/:policyid",
+        "pathMap": "",
+        "pathparams": [
+            {
+                "paramKey": "policyid",
+                "paramValue": {
+                    "type": "bh.local",
+                    "value": "policyid"
+                }
+            }
+        ],
+        "pathparamsMap": "",
+        "qparams": "",
+        "qparamsMap": "",
+        "qparamsArray": "",
+        "resultMapping": {
+            "type": "bh.local",
+            "value": "result"
+        },
+        "functionName": "sd_UCMADM6T9Tr7xsCw",
+        "category": "Navigation",
+        "x": 545,
+        "y": 440,
+        "wires": [
+            [
+                "sd_SdDfCJwMDlp8ri7Q"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_SdDfCJwMDlp8ri7Q",
+        "type": "Script",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "// console.log(\"afternagigate\",bh.local.policyid);\n\n",
+        "functionName": "sd_SdDfCJwMDlp8ri7Q",
+        "category": "Function",
+        "x": 785,
+        "y": 440,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_yd6DXU4NMV3nVMe2",
+        "type": "PageStart",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "getApplicationById",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "getApplicationById",
+        "category": "General",
+        "x": 205,
+        "y": 600,
+        "wires": [
+            [
+                "sd_uwDw5HjBAMJRuXTN"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "application_dashboardComponent"
+    },
+    {
+        "id": "sd_uwDw5HjBAMJRuXTN",
+        "type": "HttpRequest",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "get",
+        "methodMapping": "",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/getApplicationById\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/getApplicationById"
+        },
+        "ret": "json",
+        "retMapping": "",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMapping": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBody": "",
+        "reqBodyObj": {
+            "mapVarType": "this.page",
+            "mapVarValue": ""
+        },
+        "resultMapping": "bh.local.applicationData",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "applicationData"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMapping": "",
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMapping": "",
+        "paramMappingObj": {},
+        "functionName": "sd_uwDw5HjBAMJRuXTN",
+        "category": "HTTP",
+        "x": 565,
+        "y": 600,
+        "wires": [
+            [
+                "sd_Z2kKvtsr8jUlJwq8"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_Z2kKvtsr8jUlJwq8",
+        "type": "Script",
+        "z": "sd_3VkhjciZURW43s2Q",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\n  \"Draft applicationData =>\",\n  bh.local.applicationData\n);\npage.applicationData =\n  bh.local.result;\nconsole.log(\n  \"Draft applicationData =>\",\n  page.applicationData\n);\nconsole.log(\n  \"Draft bh =>\",\n  bh\n);\n\n\nreturn bh;",
+        "functionName": "sd_Z2kKvtsr8jUlJwq8",
+        "category": "Function",
+        "x": 785,
+        "y": 600,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "application_dashboardComponent",
+        "generated": true
+    }
+]

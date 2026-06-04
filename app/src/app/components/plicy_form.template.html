@@ -1,0 +1,152 @@
+<div fxLayout="row wrap" class="app-health-form" fxLayoutAlign="start stretch" [fxShow]="true">
+  <div fxLayout="row wrap" class="app-form-row" fxLayoutAlign="start stretch" [fxShow]="true">
+    <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true">
+      <h1 class="app-form-title">
+        Policy Application</h1>
+      <div fxLayout="row wrap" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div fxLayout="column wrap" fxLayoutAlign="start stretch" [fxShow]="!!page.application_id">
+          <mat-form-field class="app-form-control" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;" [hideRequiredMarker]="false">
+            <input matInput [(ngModel)]="page.application_id" placeholder="Input" [required]="false" readonly="true">
+
+          </mat-form-field>
+        </div>
+      </div>
+      <div fxLayout="row wrap" class="app-form-row" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Applicant Name*</p>
+          </label>
+          <mat-form-field color="primary" class="app-form-control" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;never&apos;" [hideRequiredMarker]="false">
+            <input matInput [(ngModel)]="page.fullname" name="fullname" type="text" placeholder="Enter full name" [required]="true">
+
+          </mat-form-field>
+        </div>
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Date Of Birth*</p>
+          </label>
+          <mat-form-field [appearance]="&apos;outline&apos;" (click)="validateDob()">
+            <mat-label>mm/dd/yyyy</mat-label>
+            <input matInput [matDatepicker]="picker" [(ngModel)]="page.dob" [required]="true" [disabled]="false">
+            <mat-datepicker-toggle matSuffix [for]="picker" disabled="false"></mat-datepicker-toggle>
+            <mat-datepicker #picker [disabled]="false" [opened]="false"></mat-datepicker>
+
+          </mat-form-field><span>
+                <p style="color:red;">
+  {{ page.ageError }}
+</p></span>
+        </div>
+      </div>
+      <div fxLayout="row wrap" class="app-form-row" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="space-evenly stretch" [fxShow]="true"><label class="app-label">
+            <p>Gender*</p>
+          </label>
+          <div fxLayout="row wrap" class="app-radio-inline-row" fxLayoutAlign="start stretch" [fxShow]="true"><mat-radio-button [value]="male" [required]="false" name="gender" (change)="page.gender=&apos;male&apos;" [labelPosition]="&apos;after&apos;" [checked]="false" color="primary">Male</mat-radio-button><mat-radio-button [value]="female" [required]="false" name="gender" (change)="page.gender=&apos;female&apos;" color="primary">Female</mat-radio-button></div>
+        </div>
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="center center"><label class="app-label">
+          </label>
+          <mat-form-field color="primary" class="app-form-control" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;" [hideRequiredMarker]="false">
+            <input matInput [(ngModel)]="page.mobile" type="number" placeholder="Enter 10 digit mobile number" [required]="true" #phone="ngModel">
+
+          </mat-form-field><span>
+                <p style="color:red;">
+  {{ page.mobileError }}
+</p></span>
+        </div>
+      </div>
+      <div fxLayout="row wrap" class="app-form-row" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Email*</p>
+          </label>
+          <mat-form-field class="app-form-control" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;" [hideRequiredMarker]="false">
+            <input matInput [(ngModel)]="page.email" type="email" placeholder="Enter email address" [required]="true">
+            <mat-error align="start" *ngIf="page.emailError">Please enter a valid email address.</mat-error>
+          </mat-form-field><span class="app-form-control">
+                <p style="color:red;">
+  {{ page.emailError }}
+</p></span>
+        </div>
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Address*</p>
+          </label><mat-form-field class="app-address" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;">
+            <mat-label></mat-label>
+            <textarea matInput [(ngModel)]="page.address" placeholder="Enter your complete address" [required]="false"></textarea>
+          </mat-form-field></div>
+      </div>
+      <div fxLayout="row wrap" class="app-form-row" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Plan Type*</p>
+          </label><mat-form-field class="app-form-control" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;">
+            <mat-label>Select Plan Type</mat-label>
+            <mat-select [(value)]="page.selectedPlanType" [(ngModel)]="page.selectedPlanType" [required]="true" (selectionChange)="calculateBaseandDiscount(page.selectedPolicyTerm,page.selectedPlanType)">
+              <ng-template ngFor let-option [ngForOf]="page.planTypeData" let-i="index">
+                <mat-option [value]="option">{{option}}</mat-option>
+              </ng-template>
+            </mat-select>
+
+          </mat-form-field></div>
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Policy Term*</p>
+          </label><mat-form-field class="app-form-control" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;">
+            <mat-label>Select Policy Term</mat-label>
+            <mat-select [(value)]="page.selectedPolicyTerm" placeholder="Select" [(ngModel)]="page.selectedPolicyTerm" [required]="true" (selectionChange)="calculateBaseandDiscount()">
+              <ng-template ngFor let-option [ngForOf]="page.policyTermData" let-i="index">
+                <mat-option [value]="option">{{option}}</mat-option>
+              </ng-template>
+            </mat-select>
+
+          </mat-form-field></div>
+      </div>
+      <div fxLayout="row wrap" class="app-form-row3" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div fxLayout="column wrap" class="app-form-col3" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>BasePremium</p>
+
+            <mat-form-field color="primary" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;" [hideRequiredMarker]="false">
+              <input matInput [(ngModel)]="page.basePremium" placeholder="Base Premium" value="page.basePremium" [required]="false" readonly="true" [disabled]="false">
+
+            </mat-form-field>
+          </label></div>
+        <div fxLayout="column wrap" class="app-form-col3" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Discount Percentage</p>
+            <mat-form-field color="primary" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;" [hideRequiredMarker]="false">
+              <input matInput [(ngModel)]="page.discountPercent" placeholder="Discount" value="discountPercent" [required]="false" readonly="true">
+
+            </mat-form-field>
+          </label></div>
+        <div fxLayout="column wrap" class="app-form-col3" fxLayoutAlign="start stretch" [fxShow]="true"><label class="app-label">
+            <p>Final Premium</p>
+            <mat-form-field color="primary" [appearance]="&apos;outline&apos;" [floatLabel]="&apos;auto&apos;" [hideRequiredMarker]="false">
+              <input matInput [(ngModel)]="page.finalPremium" placeholder="Final Premium" value="premium" [required]="false" readonly="true">
+
+            </mat-form-field>
+          </label></div>
+      </div>
+      <div fxLayout="row wrap" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div>
+          <div *ngFor="let medical of page.dropDownMedicalData; let i=index">
+
+            <div style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:12px;
+    ">
+
+              <p>
+                {{ medical?.medical_conditions }}
+              </p>
+
+              <mat-slide-toggle [(ngModel)]="medical.medical_status" (change)="onMedicalToggleChange()" class="mat-primary">
+
+              </mat-slide-toggle>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div fxLayout="row wrap" class="button-row" fxLayoutAlign="start stretch" [fxShow]="true">
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><button mat-button class="app-btn-primary" color="primary" (click)="submitPolicy()">Submit</button></div>
+        <div fxLayout="column wrap" class="app-form-col" fxLayoutAlign="start stretch" [fxShow]="true"><button mat-button class="app-btn-outline" color="primary" (click)="draftPolicy()" [disabled]="!!page.application_id">Save As Draft</button></div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,487 @@
+[
+    {
+        "id": "sd_5MBeJPmt8Tr6AYn0",
+        "type": "tab",
+        "createdDate": "2026-05-25T09:47:40.166Z",
+        "label": "dashboardServices",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "tabType": "client",
+        "generateNext": true,
+        "serviceName": "dashboardServices",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_F87gDHxEWlNY2aoq",
+        "type": "Start",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-server",
+        "nodeType": "start",
+        "name": "getPolicy",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [
+            {
+                "key": "premiumDataResult",
+                "defaultValue": {
+                    "type": "any",
+                    "value": ""
+                },
+                "output": true
+            }
+        ],
+        "accept_bh": false,
+        "functionName": "getPolicy",
+        "category": "General",
+        "x": 85,
+        "y": 120,
+        "wires": [
+            [
+                "sd_qIZ874vh8EhPbr0o"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "dashboardServices"
+    },
+    {
+        "id": "sd_qIZ874vh8EhPbr0o",
+        "type": "HttpRequest",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "post",
+        "methodMapping": "",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/getPolicy\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/getPolicy"
+        },
+        "ret": "json",
+        "retMapping": "",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMapping": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBody": "",
+        "reqBodyObj": {
+            "mapVarType": "bh",
+            "mapVarValue": ""
+        },
+        "resultMapping": "bh.local.premiumDataResult",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "premiumDataResult"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMapping": "",
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMapping": "",
+        "paramMappingObj": {},
+        "functionName": "sd_qIZ874vh8EhPbr0o",
+        "category": "HTTP",
+        "x": 325,
+        "y": 120,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_kqsTEFMjh7QNLjIx",
+        "type": "Start",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-server",
+        "nodeType": "start",
+        "name": "fetchMedicalData",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [
+            {
+                "key": "dropDownMedicalResult",
+                "defaultValue": {
+                    "type": "any",
+                    "value": ""
+                },
+                "output": true
+            }
+        ],
+        "accept_bh": false,
+        "functionName": "fetchMedicalData",
+        "category": "General",
+        "x": 85,
+        "y": 220,
+        "wires": [
+            [
+                "sd_SboUd3zyKhUeTLVc"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "dashboardServices"
+    },
+    {
+        "id": "sd_SboUd3zyKhUeTLVc",
+        "type": "HttpRequest",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "post",
+        "methodMapping": "",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/getMedicalData\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/getMedicalData"
+        },
+        "ret": "json",
+        "retMapping": "",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMapping": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBody": "",
+        "reqBodyObj": {
+            "mapVarType": "bh",
+            "mapVarValue": ""
+        },
+        "resultMapping": "bh.local.dropDownMedicalResult",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "dropDownMedicalResult"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMapping": "",
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMapping": "",
+        "paramMappingObj": {},
+        "functionName": "sd_SboUd3zyKhUeTLVc",
+        "category": "HTTP",
+        "x": 325,
+        "y": 220,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_RBUIk3ja6u16IqvM",
+        "type": "Start",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-server",
+        "nodeType": "start",
+        "name": "getdraftPolicy",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [
+            {
+                "key": "getDraftApplications",
+                "defaultValue": {
+                    "type": "any",
+                    "value": ""
+                },
+                "output": true
+            }
+        ],
+        "accept_bh": false,
+        "functionName": "getdraftPolicy",
+        "category": "General",
+        "x": 85,
+        "y": 340,
+        "wires": [
+            [
+                "sd_5VMEC2Zo9WqCHOW0"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "dashboardServices"
+    },
+    {
+        "id": "sd_5VMEC2Zo9WqCHOW0",
+        "type": "HttpRequest",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "get",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/policy/getDrafts\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/policy/getDrafts"
+        },
+        "ret": "json",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBodyObj": {
+            "mapVarType": "bh",
+            "mapVarValue": ""
+        },
+        "resultMapping": "bh.local.getDraftApplications",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "getDraftApplications"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMappingObj": {},
+        "functionName": "sd_5VMEC2Zo9WqCHOW0",
+        "category": "HTTP",
+        "x": 325,
+        "y": 340,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_L2fjj0Mgp4oCfaaK",
+        "type": "Start",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-server",
+        "nodeType": "start",
+        "name": "getPolicyByApplicationId",
+        "outputs": 1,
+        "inputVariables": [
+            {
+                "key": "id",
+                "defaultValue": {
+                    "type": "num",
+                    "value": ""
+                },
+                "output": false
+            }
+        ],
+        "localVariables": [
+            {
+                "key": "policyDataById",
+                "defaultValue": {
+                    "type": "any",
+                    "value": ""
+                },
+                "output": true
+            }
+        ],
+        "accept_bh": false,
+        "functionName": "getPolicyByApplicationId",
+        "category": "General",
+        "x": 65,
+        "y": 580,
+        "wires": [
+            [
+                "sd_YKRSV3VrS6XCNy6o"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "dashboardServices"
+    },
+    {
+        "id": "sd_XkvlnPSge7eixGRp",
+        "type": "HttpRequest",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "post",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/getPolicyByApplicationId\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/getPolicyByApplicationId"
+        },
+        "ret": "json",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBody": "bh.local.payload",
+        "reqBodyObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "payload"
+        },
+        "resultMapping": "bh.local.policyDataById",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "policyDataById"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMappingObj": {},
+        "functionName": "sd_XkvlnPSge7eixGRp",
+        "category": "HTTP",
+        "x": 545,
+        "y": 500,
+        "wires": [
+            [
+                "sd_u86YmXRi85UgdbQK"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_TRCybT9kzWSbNN3x",
+        "type": "Script",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "// console.log(\"id in get policy\", page.selectedApplicationId)\n\n\n\n// console.log(\"jkhsjkhfsf\",policyid)\n\n\nbh.local.payload = {\n   id: bh.input.id\n};\n\n\nconsole.log(\"payload in service\",bh.local.payload)\nconsole.log(\"mode from dashboard service\",bh.local.mode)",
+        "functionName": "sd_TRCybT9kzWSbNN3x",
+        "category": "Function",
+        "x": 385,
+        "y": 540,
+        "wires": [
+            [
+                "sd_XkvlnPSge7eixGRp"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_WuluAS7im9TEWuhf",
+        "type": "Script",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "\n// console.log(\"test\",bh.local.applicationData)\nconsole.log(\"mode from dashboard service\",bh.local.mode)\nreturn bh",
+        "functionName": "sd_WuluAS7im9TEWuhf",
+        "category": "Function",
+        "x": 525,
+        "y": 700,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_nzs91WxXPKD6R8BC",
+        "type": "Switch",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "property": "mode",
+        "propertyType": "bh.local",
+        "propertyGv": "bh.local.mode",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "edit",
+                "vt": "str",
+                "gv": "\"edit\""
+            },
+            {
+                "t": "eq",
+                "v": "create",
+                "vt": "str",
+                "gv": "\"create\""
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "functionName": "sd_nzs91WxXPKD6R8BC",
+        "category": "Function",
+        "x": 265,
+        "y": 580,
+        "wires": [
+            [
+                "sd_TRCybT9kzWSbNN3x"
+            ],
+            [
+                "sd_WuluAS7im9TEWuhf"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_YKRSV3VrS6XCNy6o",
+        "type": "Script",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "// bh.local.policyid =\n//   bh.navigationRoute.params.id;\n\nif ( !bh.input.id || bh.input.id == 0) {\n  bh.local.mode = 'create';\n\n  \n} else {\n  bh.local.mode = 'edit';\n\n  \n\n}\n\n// console.log(\n//   \"Mode =>\",\n//   bh.local.mode\n// );\n\n// return bh;\n\nconsole.log(\n  \"INPUT  get by id service node =>\",\n  bh.input.id\n);",
+        "functionName": "sd_YKRSV3VrS6XCNy6o",
+        "category": "Function",
+        "x": 160,
+        "y": 580,
+        "wires": [
+            [
+                "sd_nzs91WxXPKD6R8BC"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    },
+    {
+        "id": "sd_u86YmXRi85UgdbQK",
+        "type": "Script",
+        "z": "sd_5MBeJPmt8Tr6AYn0",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\n   \"API bh from gert policy service =>\",\n   bh\n);\n",
+        "functionName": "sd_u86YmXRi85UgdbQK",
+        "category": "Function",
+        "x": 680,
+        "y": 500,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardServices",
+        "generated": true
+    }
+]

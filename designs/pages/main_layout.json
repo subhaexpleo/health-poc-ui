@@ -1,0 +1,100 @@
+[
+    {
+        "id": "sd_bf4DUAaljitilpxJ",
+        "type": "tab",
+        "createdDate": "2026-05-27T21:28:32.779Z",
+        "label": "main_layout",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "main_layoutComponent"
+    },
+    {
+        "id": "sd_UKauUALATmRWPDmU",
+        "type": "OnInit",
+        "z": "sd_bf4DUAaljitilpxJ",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "functionName": "sd_UKauUALATmRWPDmU",
+        "category": "Lifecycle Events",
+        "x": 30,
+        "y": 30,
+        "wires": [
+            [
+                "sd_vBYzQD4T2T6zhng4"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "main_layoutComponent"
+    },
+    {
+        "id": "sd_vBYzQD4T2T6zhng4",
+        "type": "PageVariables",
+        "z": "sd_bf4DUAaljitilpxJ",
+        "viewType": "pages",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "set",
+        "globalVariables": [],
+        "functionName": "sd_vBYzQD4T2T6zhng4",
+        "category": "Function",
+        "x": 180,
+        "y": 30,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "main_layoutComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_JSGm5gVoKZaj2oL1",
+        "type": "PageStart",
+        "z": "sd_bf4DUAaljitilpxJ",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "logout",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "logout",
+        "category": "General",
+        "x": 85,
+        "y": 240,
+        "wires": [
+            [
+                "sd_3S6onoQzwHcmYWrI"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "main_layoutComponent"
+    },
+    {
+        "id": "sd_3S6onoQzwHcmYWrI",
+        "type": "Script",
+        "z": "sd_bf4DUAaljitilpxJ",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.system.oauthService.logout(\"login\");",
+        "functionName": "sd_3S6onoQzwHcmYWrI",
+        "category": "Function",
+        "x": 491,
+        "y": 233.8125,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "main_layoutComponent",
+        "generated": true
+    }
+]

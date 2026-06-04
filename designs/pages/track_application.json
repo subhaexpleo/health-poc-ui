@@ -1,0 +1,177 @@
+[
+    {
+        "id": "sd_s3J2nepOwnUD3Sp8",
+        "type": "tab",
+        "createdDate": "2026-06-02T06:43:11.845Z",
+        "label": "track_application",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "track_applicationComponent"
+    },
+    {
+        "id": "sd_G99TjQY1FjLPQ9eg",
+        "type": "OnInit",
+        "z": "sd_s3J2nepOwnUD3Sp8",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "functionName": "sd_G99TjQY1FjLPQ9eg",
+        "category": "Lifecycle Events",
+        "x": 165,
+        "y": 40,
+        "wires": [
+            [
+                "sd_mqsFlP6A7ymKGuGm"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "track_applicationComponent"
+    },
+    {
+        "id": "sd_mqsFlP6A7ymKGuGm",
+        "type": "PageVariables",
+        "z": "sd_s3J2nepOwnUD3Sp8",
+        "viewType": "pages",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "set",
+        "globalVariables": [],
+        "functionName": "sd_mqsFlP6A7ymKGuGm",
+        "category": "Function",
+        "x": 565,
+        "y": 40,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "track_applicationComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_Wc3vInnVlMfo3ayA",
+        "type": "PageStart",
+        "z": "sd_s3J2nepOwnUD3Sp8",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "searchPolicy",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "searchPolicy",
+        "category": "General",
+        "x": 125,
+        "y": 360,
+        "wires": [
+            [
+                "sd_q9a7ckWtUmJey6Cr"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "track_applicationComponent"
+    },
+    {
+        "id": "sd_q9a7ckWtUmJey6Cr",
+        "type": "Script",
+        "z": "sd_s3J2nepOwnUD3Sp8",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "console.log(\n  \"Application ID =>\",\n  page.applicationId\n);\n\nbh.local.searchPayload = {\n\n  application_id:\n    page.applicationId || \"\"\n\n};\n\nconsole.log(\n  \"Search Payload =>\",\n  bh.local.searchPayload\n);\n\n",
+        "functionName": "sd_q9a7ckWtUmJey6Cr",
+        "category": "Function",
+        "x": 365,
+        "y": 360,
+        "wires": [
+            [
+                "sd_LvfwARGUgBlalXR7"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "track_applicationComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_LvfwARGUgBlalXR7",
+        "type": "HttpRequest",
+        "z": "sd_s3J2nepOwnUD3Sp8",
+        "viewType": "client-pages",
+        "nodeType": "flow",
+        "name": "",
+        "method": "post",
+        "methodMapping": "",
+        "methodMappingObj": {},
+        "urlMapping": "\"http://localhost:8081/api/policy/search\"",
+        "urlMappingObj": {
+            "mapVarType": "str",
+            "mapVarValue": "http://localhost:8081/api/policy/search"
+        },
+        "ret": "json",
+        "retMapping": "",
+        "retMappingObj": {},
+        "observe": "",
+        "observeMapping": "",
+        "observeMappingObj": {},
+        "reportProgress": false,
+        "withCreds": false,
+        "reqBody": "bh.local.searchPayload",
+        "reqBodyObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "searchPayload"
+        },
+        "resultMapping": "bh.local.policySearchDataResult",
+        "resultMappingObj": {
+            "mapVarType": "bh.local",
+            "mapVarValue": "policySearchDataResult"
+        },
+        "headers": {},
+        "headersObj": [],
+        "headerMapping": "",
+        "headerMappingObj": {},
+        "params": {},
+        "paramsObj": [],
+        "paramMapping": "",
+        "paramMappingObj": {},
+        "functionName": "sd_LvfwARGUgBlalXR7",
+        "category": "HTTP",
+        "x": 605,
+        "y": 360,
+        "wires": [
+            [
+                "sd_TtOWA8u75lieDsB6"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "track_applicationComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_TtOWA8u75lieDsB6",
+        "type": "Script",
+        "z": "sd_s3J2nepOwnUD3Sp8",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "\n\npage.policySearchDataResult=bh.local.policySearchDataResult\n\nconsole.log(\"searchdata\",page.policySearchDataResult)\nconsole.log(\"search api  Completed\");\npage.applicationId=\"\";",
+        "functionName": "sd_TtOWA8u75lieDsB6",
+        "category": "Function",
+        "x": 825,
+        "y": 360,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "track_applicationComponent",
+        "generated": true
+    }
+]

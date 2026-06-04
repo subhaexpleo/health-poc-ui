@@ -1,0 +1,499 @@
+/* Importing default angular material css theme. */
+@import "@angular/material/prebuilt-themes/deeppurple-amber.css";
+@import "nDefaults.scss";
+
+/* GLOBAL RESET */
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+/* 
+   THE FIX: Turn your form itself into the centered card layout container.
+   This bypasses the strict layout limits of parent studio components.
+*/
+.app-health-form {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 18px 64px !important;
+    background-color: #ffffff !important;
+    // border-radius: 16px !important;
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.08);
+    // box-shadow: 0 10px 30px rgba(25, 118, 210, 0.1) !important;
+    // border: 1px solid #1976d2 !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* THE TITLE INSIDE THE FORM CARD */
+.app-form-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1976d2;
+    margin-top: 0;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+/* RESPONSIVE LAYOUT ROWS */
+.app-form-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-bottom: 0px !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+}
+.app-form-row3 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+/* 3 COLUMN */
+
+.app-form-col3 {
+    flex: 1 1 calc(33.33% - 20px) !important;
+    min-width: 180px !important;
+}
+/* COLUMNS */
+.app-form-col {
+    flex: 1 1 calc(50% - 20px) !important;
+    min-width: 200px !important; /* Forces clean wrapping on tablets */
+}
+
+.app-form-col-full {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+}
+
+/* LABELS & CONTROLS */
+.app-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0px;
+    display: block;
+}
+
+.app-form-control {
+    width: 100%;
+}
+
+/* ACTIONS */
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.app-btn-primary {
+    background-color: #1976d2 !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 160px;
+}
+
+.app-btn-outline {
+    background-color: #ffffff;
+    color: #1976d2;
+    border: 1px solid #1976d2 !important;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 160px;
+}
+
+/* MOBILE VIEWPORTS */
+@media (max-width: 600px) {
+    .app-health-form {
+        padding: 24px !important;
+    }
+    .app-form-col {
+        flex: 1 1 100% !important;
+    }
+    .button-row {
+        flex-direction: column;
+    }
+    .app-btn-primary, .app-btn-outline {
+        width: 100%;
+    }
+}
+
+
+:host ::ng-deep {
+  .app-form-control {
+    width: 100%;
+    
+    // Example: Forcing the underlying material container to behave
+    .mat-form-field-wrapper {
+      padding-bottom: 0; 
+    }
+  }
+}
+
+
+.app-radio-inline-row {
+    // This height matches the default outline mat-form-field content height box perfectly
+    height: 60px; 
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+
+
+.login_row{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    height: 100vh;
+    
+}
+
+.log-col{
+    padding: 24px !important;
+    background-color: #ffffff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(25, 118, 210, 0.1) !important;
+    border: 1px solid #1976d2 !important;
+}
+
+.login-header{
+    padding-bottom: 10px;
+}
+
+
+
+.mat-drawer:not(.mat-drawer-side)
+ {
+     box-shadow:none;
+ }
+
+.mat-drawer {
+   background: #293b66 !important;
+}
+
+
+
+/* Table Container */
+
+.table-width-fix {
+
+  width: 100%;
+
+//   border-radius: 12px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.08);
+
+  border: 1px solid #e5e7eb;
+
+}
+
+
+/* Header Row */
+
+.mat-header-row {
+
+  background:
+    linear-gradient(
+      90deg,
+      #8babf1,
+      #688ae6
+    );
+
+}
+
+
+/* Header Cells */
+
+.mat-header-cell {
+
+  color: white !important;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  padding: 14px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+
+  border-bottom: none;
+
+}
+
+
+/* Table Rows */
+
+.mat-row {
+
+  transition: all 0.2s ease;
+
+  background: white;
+
+}
+
+
+/* Alternate Row Color */
+
+.mat-row:nth-child(even) {
+
+  background: #f8fafc;
+
+}
+
+
+/* Hover Effect */
+
+.mat-row:hover {
+
+  background: #eff6ff;
+
+  transform: scale(1.001);
+
+}
+
+
+/* Table Cells */
+
+.mat-cell {
+
+  padding: 14px;
+
+  font-size: 14px;
+
+  color: #374151;
+
+  border-bottom:
+    1px solid #e5e7eb;
+
+}
+
+
+/* Status Styling */
+
+.mat-column-status {
+
+  font-weight: 600;
+
+  text-transform: capitalize;
+
+  color: #f59e0b;
+
+}
+
+
+/* Action Button */
+
+// button {
+
+//   background:
+//     linear-gradient(
+//       90deg,
+//       #2563eb,
+//       #1d4ed8
+//     );
+
+//   color: white;
+
+//   border: none;
+
+//   padding: 8px 16px;
+
+//   border-radius: 8px;
+
+//   cursor: pointer;
+
+//   font-size: 13px;
+
+//   font-weight: 500;
+
+//   transition: 0.2s ease;
+
+// }
+
+
+button:hover {
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 10px rgba(37,99,235,0.3);
+
+}
+
+
+/* Paginator */
+
+.mat-paginator {
+
+  background: white;
+
+  border-top:
+    1px solid #e5e7eb;
+
+}
+
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 768px) {
+
+  .mat-header-cell,
+  .mat-cell {
+
+    padding: 10px;
+
+    font-size: 12px;
+
+  }
+
+}
+
+
+
+
+
+/* MAIN LAYOUT */
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+/* HEADER */
+.header-row {
+    height: 64px;
+    background: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* HEADER LEFT */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+
+/* APP TITLE */
+.app-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent !important;
+    border: 1px solid #ffffff;
+    color: #ffffff !important;
+    padding: 8px 8px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* LOGOUT HOVER */
+.logout-btn button:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* CONTENT AREA */
+.content-row {
+    display: flex;
+    height: calc(100vh - 70px);
+    overflow: auto;
+}
+
+/* SIDEBAR COLUMN */
+.sidebar {
+    width: 200px;
+    min-width: 200px;
+    background: #293b66 !important;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 10px;
+    gap: 12px;
+}
+
+/* SIDEBAR BUTTON */
+.sidebar-btn {
+    width: 100%;
+}
+
+/* ACTUAL BUTTON */
+.sidebar-btn {
+    width: 100%;
+    background: #293b66 !important;
+    color: #cbd5e1 !important;
+    text-align: left;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+    justify-content: flex-start;
+}
+
+/* HOVER */
+.sidebar-btn button:hover {
+    background: #2563eb !important;
+    color: white !important;
+}
+
+/* ROUTER AREA */
+.router-container {
+    flex: 1;
+    background: #f8fafc;
+    padding: 20px;
+    overflow: auto;
+    width: 100%;
+}
+
+// .app-btn-search {
+//     background-color: #1976d2 !important;
+//     color: #ffffff !important;
+//     border: none;
+//     border-radius: 8px;
+//     padding: 8px 8px;
+//     font-size: 14px;
+//     font-weight: 500;
+//     cursor: pointer;
+//     min-width: 160px;
+// }

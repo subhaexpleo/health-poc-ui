@@ -1,0 +1,15 @@
+<div fxLayout="row wrap" fxLayoutAlign="start stretch" [fxShow]="true">
+  <div fxLayout="column wrap" fxLayoutAlign="start stretch" [fxShow]="true">
+    <header>
+      <div fxLayout="row wrap" fxLayoutAlign="start stretch" [fxShow]="true"><button mat-button>Button</button><button mat-button (click)="logout()">Logout</button>
+        <mat-button-toggle-group [appearance]="&apos;standard&apos;">
+
+          <mat-button-toggle> Button Toggle
+          </mat-button-toggle>
+        </mat-button-toggle-group>
+        <mat-chip-list [selectable]="true" [multiple]="true">
+        </mat-chip-list>
+      </div>
+    </header>
+  </div>
+</div>

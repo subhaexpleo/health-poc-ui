@@ -1,0 +1,59 @@
+<div fxLayout="column wrap" fxLayoutAlign="start stretch" [fxShow]="true">
+  <div fxLayout="column wrap" fxLayoutAlign="start stretch" [fxShow]="true"></div>
+  <div fxLayout="column">
+    <table mat-table [dataSource]="page.getDraftApplications" class="table-width-fix">
+      <tr mat-header-row *matHeaderRowDef="[&apos;application_id&apos;,&apos;fullname&apos;,&apos;gender&apos;,&apos;age&apos;,&apos;plan_type&apos;,&apos;policy&apos;,&apos;final_premium&apos;,&apos;status&apos;,&apos;248cc1eb-7c79-02dd-4125-fe68112ac60c&apos;]"></tr>
+      <tr mat-row *matRowDef="let row; columns: [&apos;application_id&apos;,&apos;fullname&apos;,&apos;gender&apos;,&apos;age&apos;,&apos;plan_type&apos;,&apos;policy&apos;,&apos;final_premium&apos;,&apos;status&apos;,&apos;248cc1eb-7c79-02dd-4125-fe68112ac60c&apos;];"></tr>
+
+      <ng-container matColumnDef="application_id">
+        <th mat-header-cell *matHeaderCellDef>Application ID</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.application_id}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="fullname">
+        <th mat-header-cell *matHeaderCellDef>Full Name</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.fullname}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="gender">
+        <th mat-header-cell *matHeaderCellDef>Gender</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.gender}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="age">
+        <th mat-header-cell *matHeaderCellDef>age</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.age}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="plan_type">
+        <th mat-header-cell *matHeaderCellDef>Plan Type</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.plan_type}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="policy">
+        <th mat-header-cell *matHeaderCellDef>Policy</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.policy}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="final_premium">
+        <th mat-header-cell *matHeaderCellDef>Final Premium</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.final_premium}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>status</th>
+        <td mat-cell *matCellDef="let table; let i = index;">{{table.status}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="248cc1eb-7c79-02dd-4125-fe68112ac60c">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let table; let i = index;">
+          <div fxLayout="column wrap" fxLayoutAlign="start stretch" [fxShow]="table.status === &apos;draft&apos;" (click)="tableRowClick(table.id)"><mat-icon>edit</mat-icon></div>
+        </td>
+      </ng-container>
+    </table>
+    <mat-paginator [length]="page.getDraftApplications.length" [pageSize]="[5]" [pageSizeOptions]="[5, 10]">
+    </mat-paginator>
+
+  </div>
+</div>

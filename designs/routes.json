@@ -1,0 +1,114 @@
+{
+    "routes": [
+        {
+            "path": "login",
+            "component": "loginComponent",
+            "canActivate": {
+                "edited": true,
+                "value": "NeutrinosAuthGuardService"
+            }
+        },
+        {
+            "path": "dashboard",
+            "component": "dashboardComponent",
+            "canActivate": {
+                "edited": true,
+                "value": "NeutrinosAuthGuardService"
+            }
+        },
+        {
+            "path": "policy-form",
+            "component": "plicy_formComponent",
+            "canActivate": {
+                "edited": true,
+                "value": "NeutrinosAuthGuardService"
+            },
+            "resolve": {
+                "edited": false,
+                "name": "dashboardResolver"
+            }
+        },
+        {
+            "path": "application-dashboard",
+            "component": "application_dashboardComponent",
+            "canActivate": {
+                "edited": true,
+                "value": ""
+            },
+            "resolve": {
+                "edited": false,
+                "name": "getDraftApplications"
+            }
+        },
+        {
+            "path": "app",
+            "component": "main_layoutComponent",
+            "children": [
+                {
+                    "path": "dashboard",
+                    "component": "application_dashboardComponent",
+                    "resolve": {
+                        "edited": false,
+                        "name": "getDraftApplications"
+                    },
+                    "canActivate": {
+                        "edited": true,
+                        "value": "NeutrinosAuthGuardService"
+                    }
+                },
+                {
+                    "path": "policy-form",
+                    "component": "plicy_formComponent",
+                    "resolve": {
+                        "edited": false,
+                        "name": "dashboardResolver"
+                    },
+                    "pathMatch": "",
+                    "canActivate": {
+                        "edited": true,
+                        "value": "NeutrinosAuthGuardService"
+                    }
+                },
+                {
+                    "path": "policy-form/:policyid",
+                    "component": "plicy_formComponent",
+                    "resolve": {
+                        "edited": false,
+                        "name": "dashboardResolver"
+                    },
+                    "canActivate": {
+                        "edited": true,
+                        "value": "NeutrinosAuthGuardService"
+                    }
+                },
+                {
+                    "path": "track-form",
+                    "component": "track_applicationComponent",
+                    "canActivate": {
+                        "edited": true,
+                        "value": "NeutrinosAuthGuardService"
+                    }
+                }
+            ],
+            "resolve": {
+                "edited": true,
+                "value": ""
+            },
+            "canActivate": {
+                "edited": true,
+                "value": "NeutrinosAuthGuardService"
+            }
+        },
+        {
+            "path": "''",
+            "redirectTo": "/login",
+            "pathMatch": "full",
+            "default": true
+        },
+        {
+            "path": "**",
+            "component": "",
+            "redirectTo": "/login"
+        }
+    ]
+}

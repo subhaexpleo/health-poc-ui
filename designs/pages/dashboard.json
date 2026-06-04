@@ -1,0 +1,104 @@
+[
+    {
+        "id": "sd_buEKfgBgw4gGhCTQ",
+        "type": "tab",
+        "createdDate": "2026-05-21T07:17:35.512Z",
+        "label": "dashboard",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "dashboardComponent"
+    },
+    {
+        "id": "sd_U38jxX8x1M3SsStE",
+        "type": "OnInit",
+        "z": "sd_buEKfgBgw4gGhCTQ",
+        "viewType": "common",
+        "nodeType": "start",
+        "name": "",
+        "inputVariables": [],
+        "localVariables": [],
+        "outputVariables": [],
+        "pageVariables": [],
+        "functionName": "sd_U38jxX8x1M3SsStE",
+        "category": "Lifecycle Events",
+        "x": 185,
+        "y": 60,
+        "wires": [
+            [
+                "sd_OTshL8UnPc4W2X5o"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "dashboardComponent"
+    },
+    {
+        "id": "sd_OTshL8UnPc4W2X5o",
+        "type": "PageVariables",
+        "z": "sd_buEKfgBgw4gGhCTQ",
+        "viewType": "pages",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "operation": "set",
+        "globalVariables": [],
+        "functionName": "sd_OTshL8UnPc4W2X5o",
+        "category": "Function",
+        "x": 525,
+        "y": 60,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardComponent",
+        "generated": true
+    },
+    {
+        "id": "sd_k9XDA4no4w1rnSep",
+        "type": "PageStart",
+        "z": "sd_buEKfgBgw4gGhCTQ",
+        "viewType": "pages",
+        "nodeType": "start",
+        "name": "logout",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "flow_type": "sync",
+        "functionName": "logout",
+        "category": "General",
+        "x": 185,
+        "y": 180,
+        "wires": [
+            [
+                "sd_jd46UNJFHGO9uUIN"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "dashboardComponent"
+    },
+    {
+        "id": "sd_jd46UNJFHGO9uUIN",
+        "type": "Script",
+        "z": "sd_buEKfgBgw4gGhCTQ",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "bh.system.oauthService.logout(\"login\");",
+        "functionName": "sd_jd46UNJFHGO9uUIN",
+        "category": "Function",
+        "x": 525,
+        "y": 180,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "dashboardComponent",
+        "generated": true
+    }
+]
